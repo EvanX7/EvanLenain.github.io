@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Présentation — Portfolio Evan Lenain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="presentation.css">
+</head>
+<body>
+
+<!-- ============================================================
+     BARRE DE NAVIGATION
+     La nav est identique sur les 3 pages pour une cohérence
+     visuelle. Les liens pointent vers les autres fichiers HTML.
+     ============================================================ -->
+<nav>
+  <a href="presentation.html" class="nav-logo">PORTFOLIO</a>
+  <ul class="nav-liens">
+    <li><a href="presentation.html" class="actif">Présentation</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- ============================================================
+     SECTION PRÉSENTATION (hero)
+     ============================================================ -->
+<section id="presentation">
+
+  <!-- Halo lumineux décoratif en arrière-plan -->
+  <div class="hero-lueur"></div>
+
+  <!-- Disposition deux colonnes : texte | photo -->
+  <div class="hero-contenu">
+
+    <!-- Colonne gauche : texte -->
+    <div class="hero-texte">
+
+      <!-- Titre principal -->
+      <h1>
+        <span class="nom">Bienvenue dans le portfolio</span>
+        <span class="role">de Evan Lenain</span>
+      </h1>
+
+      <!-- Biographie courte -->
+      <p class="hero-bio">
+        J'ai 18 ans et je suis étudiant en BUT Informatique à l'IUT de Nantes.
+        Le développement logiciel me passionne. J'aime comprendre comment les choses
+        fonctionnent. En dehors du code, je fais de la musculation, de la course
+        à pied, et je joue aux jeux vidéo.
+      </p>
+
+      <!-- Boutons d'action -->
+      <div class="hero-actions">
+        <a href="projets.html" class="btn btn-plein">Voir mes projets →</a>
+        <a href="contact.html" class="btn btn-contour">Me contacter</a>
+      </div>
+
+      <!-- Bloc compétences techniques -->
+      <div class="section-competences">
+        <p class="competences-label">Compétences techniques</p>
+        <div class="competences-grille">
+          <span class="tag-competence">Kotlin</span>
+          <span class="tag-competence">Python</span>
+          <span class="tag-competence">GO</span>
+          <span class="tag-competence">SQL</span>
+          <span class="tag-competence">Linux</span>
+          <span class="tag-competence">HTML / CSS</span>
+          <span class="tag-competence">Base de données</span>
+          <span class="tag-competence">Réseaux</span>
+          <span class="tag-competence">Git</span>
+        </div>
+      </div>
+
+    </div><!-- fin .hero-texte -->
+
+    <!-- Colonne droite : photo -->
+    <div class="hero-photo">
+      <img src="photo_Evan.png" alt="Photo de Evan Lenain">
+    </div>
+
+  </div><!-- fin .hero-contenu -->
+
+</section>
+
+
+<!-- ============================================================
+     PIED DE PAGE
+     ============================================================ -->
+<footer>
+  <span>Portfolio</span>
+</footer>
+
+</body>
+</html>

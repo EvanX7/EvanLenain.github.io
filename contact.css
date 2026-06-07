@@ -1,0 +1,214 @@
+/* ============================================================
+   CONTACT.CSS — Styles de la page Contact
+   ============================================================
+   Organisation :
+     1. Variables CSS
+     2. Reset & base (overflow: hidden → pas de scroll)
+     3. Navigation
+     4. Section contact (centrée verticalement)
+     5. Boutons
+     6. Pied de page
+     7. Barre de défilement
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. VARIABLES CSS
+   ------------------------------------------------------------ */
+:root {
+    --couleur-fond-principal  : #07080C;
+    --couleur-fond-secondaire : #0F1018;
+    --couleur-fond-tertiaire  : #161720;
+
+    --couleur-texte           : #E8E9F0;
+    --couleur-texte-discret   : #6B6E80;
+
+    --couleur-accent          : #5B6BF5;
+
+    --couleur-bordure         : rgba(255, 255, 255, 0.08);
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------ */
+* {
+    margin     : 0;
+    padding    : 0;
+    box-sizing : border-box;
+}
+
+html, body {
+    height   : 100%;
+    overflow : hidden; /* aucun scroll sur cette page */
+}
+
+body {
+    background  : var(--couleur-fond-principal);
+    color       : var(--couleur-texte);
+    font-family : 'DM Sans', sans-serif;
+    font-weight : 300;
+    line-height : 1.7;
+}
+
+
+/* ------------------------------------------------------------
+   3. NAVIGATION
+   ------------------------------------------------------------ */
+nav {
+    position        : fixed;
+    top             : 0;
+    left            : 0;
+    right           : 0;
+    z-index         : 100;
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    padding         : 0 clamp(1.5rem, 5vw, 4rem);
+    height          : 64px;
+    background      : rgba(7, 8, 12, 0.85);
+    backdrop-filter : blur(12px);
+    border-bottom   : 1px solid var(--couleur-bordure);
+}
+
+.nav-logo {
+    font-family     : 'Syne', sans-serif;
+    font-weight     : 800;
+    font-size       : 1.1rem;
+    letter-spacing  : 0.02em;
+    color           : var(--couleur-texte);
+    text-decoration : none;
+}
+
+.nav-logo span {
+    color: var(--couleur-accent);
+}
+
+.nav-liens {
+    display    : flex;
+    gap        : 0.25rem;
+    list-style : none;
+}
+
+.nav-liens a {
+    font-family     : 'DM Mono', monospace;
+    font-size       : 0.75rem;
+    letter-spacing  : 0.06em;
+    text-transform  : uppercase;
+    color           : var(--couleur-texte-discret);
+    text-decoration : none;
+    padding         : 0.4rem 0.9rem;
+    border-radius   : 6px;
+    transition      : all 0.2s;
+}
+
+.nav-liens a:hover,
+.nav-liens a.actif {
+    color      : var(--couleur-texte);
+    background : var(--couleur-fond-tertiaire);
+}
+
+
+/* ------------------------------------------------------------
+   4. SECTION CONTACT
+   ------------------------------------------------------------
+   Occupe exactement l'espace entre la nav et le footer.
+   Le contenu est centré horizontalement et verticalement.
+   ------------------------------------------------------------ */
+#contact {
+    height          : calc(100vh - 64px - 52px);
+    margin-top      : 64px;
+    background      : var(--couleur-fond-secondaire);
+    border-top      : 1px solid var(--couleur-bordure);
+    padding         : 0 clamp(1.5rem, 8vw, 8rem);
+    display         : flex;
+    flex-direction  : column;
+    align-items     : center;
+    justify-content : center;
+    gap             : 2.5rem;
+    text-align      : center;
+}
+
+.contact-gauche h2 {
+    font-family   : 'Syne', sans-serif;
+    font-weight   : 700;
+    font-size     : clamp(1.8rem, 3.5vw, 2.8rem);
+    margin-bottom : 0.6rem;
+}
+
+.contact-gauche p {
+    color     : var(--couleur-texte-discret);
+    font-size : 1rem;
+}
+
+.contact-liens {
+    display         : flex;
+    gap             : 1rem;
+    flex-wrap       : wrap;
+    justify-content : center;
+}
+
+
+/* ------------------------------------------------------------
+   5. BOUTONS
+   ------------------------------------------------------------ */
+.btn {
+    font-family     : 'DM Sans', sans-serif;
+    font-size       : 0.9rem;
+    font-weight     : 500;
+    padding         : 0.7rem 1.6rem;
+    border-radius   : 8px;
+    cursor          : pointer;
+    text-decoration : none;
+    transition      : all 0.2s;
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 0.5rem;
+}
+
+.btn-plein {
+    background : var(--couleur-accent);
+    color      : #fff;
+    border     : 1px solid var(--couleur-accent);
+}
+
+.btn-plein:hover {
+    background : #4A5CE0;
+    transform  : translateY(-1px);
+}
+
+.btn-contour {
+    background : transparent;
+    color      : var(--couleur-texte);
+    border     : 1px solid var(--couleur-bordure);
+}
+
+.btn-contour:hover {
+    border-color : rgba(255, 255, 255, 0.2);
+    transform    : translateY(-1px);
+}
+
+
+/* ------------------------------------------------------------
+   6. PIED DE PAGE
+   ------------------------------------------------------------ */
+footer {
+    background      : var(--couleur-fond-principal);
+    border-top      : 1px solid var(--couleur-bordure);
+    padding         : 0 clamp(1.5rem, 8vw, 8rem);
+    height          : 52px;
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    font-family     : 'DM Mono', monospace;
+    font-size       : 0.7rem;
+    color           : var(--couleur-texte-discret);
+}
+
+
+/* ------------------------------------------------------------
+   7. BARRE DE DÉFILEMENT
+   ------------------------------------------------------------ */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--couleur-fond-principal); }
+::-webkit-scrollbar-thumb { background: var(--couleur-fond-tertiaire); border-radius: 10px; }

@@ -1,0 +1,381 @@
+/* ============================================================
+   PROJETS.CSS — Styles de la page Projets
+   ============================================================
+   Ce fichier ne contient que les styles nécessaires à la page
+   projets.html. Organisation dans l'ordre du HTML :
+
+     1. Variables CSS (palette globale)
+     2. Reset & base
+     3. Navigation
+     4. Section générique (.section, .section-entete)
+     5. Onglets de filtrage
+     6. Grille de cartes
+     7. Carte de projet
+     8. État vide (onglet "Professionnel")
+     9. Pied de page
+    10. Barre de défilement
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. VARIABLES CSS
+   ------------------------------------------------------------ */
+:root {
+    --couleur-fond-principal  : #07080C;
+    --couleur-fond-secondaire : #0F1018;
+    --couleur-fond-tertiaire  : #161720;
+
+    --couleur-texte           : #E8E9F0;
+    --couleur-texte-discret   : #6B6E80;
+
+    --couleur-accent          : #5B6BF5;
+
+    --couleur-tag-fond        : rgba(91, 107, 245, 0.12);
+    --couleur-tag-texte       : #8B9BFF;
+
+    --couleur-bordure         : rgba(255, 255, 255, 0.08);
+
+    /* Fond d'une carte au survol */
+    --couleur-carte-hover     : #12131E;
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------ */
+* {
+    margin     : 0;
+    padding    : 0;
+    box-sizing : border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background  : var(--couleur-fond-principal);
+    color       : var(--couleur-texte);
+    font-family : 'DM Sans', sans-serif;
+    font-weight : 300;
+    line-height : 1.7;
+    overflow-x  : hidden;
+}
+
+
+/* ------------------------------------------------------------
+   3. NAVIGATION
+   ------------------------------------------------------------ */
+nav {
+    position        : fixed;
+    top             : 0;
+    left            : 0;
+    right           : 0;
+    z-index         : 100;
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    padding         : 0 clamp(1.5rem, 5vw, 4rem);
+    height          : 64px;
+    background      : rgba(7, 8, 12, 0.85);
+    backdrop-filter : blur(12px);
+    border-bottom   : 1px solid var(--couleur-bordure);
+}
+
+.nav-logo {
+    font-family     : 'Syne', sans-serif;
+    font-weight     : 800;
+    font-size       : 1.1rem;
+    letter-spacing  : 0.02em;
+    color           : var(--couleur-texte);
+    text-decoration : none;
+}
+
+.nav-logo span {
+    color: var(--couleur-accent);
+}
+
+.nav-liens {
+    display    : flex;
+    gap        : 0.25rem;
+    list-style : none;
+}
+
+.nav-liens a {
+    font-family     : 'DM Mono', monospace;
+    font-size       : 0.75rem;
+    letter-spacing  : 0.06em;
+    text-transform  : uppercase;
+    color           : var(--couleur-texte-discret);
+    text-decoration : none;
+    padding         : 0.4rem 0.9rem;
+    border-radius   : 6px;
+    transition      : all 0.2s;
+}
+
+.nav-liens a:hover,
+.nav-liens a.actif {
+    color      : var(--couleur-texte);
+    background : var(--couleur-fond-tertiaire);
+}
+
+
+/* ------------------------------------------------------------
+   4. SECTION GÉNÉRIQUE
+   ------------------------------------------------------------
+   .section         → padding commun à toutes les sections
+   .section-entete  → flexbox : numéro + titre + ligne déco
+   .section-numero  → "01" en monospace coloré
+   .section-ligne   → trait horizontal qui complète le titre
+   h2               → titre de section
+   ------------------------------------------------------------ */
+.section {
+    padding: 100px clamp(1.5rem, 8vw, 8rem);
+}
+
+.section-entete {
+    display      : flex;
+    align-items  : baseline;
+    gap          : 1rem;
+    margin-bottom: 3.5rem;
+}
+
+.section-numero {
+    font-family    : 'DM Mono', monospace;
+    font-size      : 0.72rem;
+    color          : var(--couleur-accent);
+    letter-spacing : 0.1em;
+}
+
+h2 {
+    font-family    : 'Syne', sans-serif;
+    font-weight    : 700;
+    font-size      : clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing : -0.02em;
+}
+
+/* Ligne décorative qui s'étire jusqu'au bord droit du titre */
+.section-ligne {
+    flex       : 1;
+    height     : 1px;
+    background : var(--couleur-bordure);
+    margin-left: 1rem;
+    max-width  : 200px;
+}
+
+
+/* ------------------------------------------------------------
+   5. ONGLETS DE FILTRAGE
+   ------------------------------------------------------------
+   Les boutons "Personnel / Académique / Professionnel".
+   Le JS ajoute/retire la classe .actif selon le clic.
+   ------------------------------------------------------------ */
+.projets-onglets {
+    display       : flex;
+    gap           : 0.4rem;
+    margin-bottom : 2.5rem;
+}
+
+.onglet {
+    font-family    : 'DM Mono', monospace;
+    font-size      : 0.75rem;
+    letter-spacing : 0.05em;
+    text-transform : uppercase;
+    color          : var(--couleur-texte-discret);
+    background     : var(--couleur-fond-secondaire);
+    border         : 1px solid var(--couleur-bordure);
+    padding        : 0.45rem 1.1rem;
+    border-radius  : 6px;
+    cursor         : pointer;
+    transition     : all 0.2s;
+}
+
+.onglet:hover {
+    color        : var(--couleur-texte);
+    border-color : rgba(255, 255, 255, 0.15);
+}
+
+/* Onglet actuellement sélectionné */
+.onglet.actif {
+    color        : var(--couleur-texte);
+    background   : var(--couleur-fond-tertiaire);
+    border-color : rgba(91, 107, 245, 0.3);
+}
+
+
+/* ------------------------------------------------------------
+   6. GRILLE DE CARTES
+   ------------------------------------------------------------
+   Par défaut, les groupes de cartes sont masqués.
+   Le JS ajoute .visible sur le groupe actif pour l'afficher
+   en grille responsive (colonnes de 300px minimum).
+   ------------------------------------------------------------ */
+.cartes {
+    display: none;
+}
+
+.cartes.visible {
+    display               : grid;
+    grid-template-columns : repeat(auto-fill, minmax(300px, 1fr));
+    gap                   : 1.5rem;
+}
+
+
+/* ------------------------------------------------------------
+   7. CARTE DE PROJET
+   ------------------------------------------------------------
+   Chaque carte a :
+   - Une icône emoji dans un carré arrondi
+   - Un badge de statut (Terminé / En cours)
+   - Un titre h3, une description p
+   - Des tags de technologie en bas
+   ------------------------------------------------------------ */
+.carte {
+    background    : var(--couleur-fond-secondaire);
+    border        : 1px solid var(--couleur-bordure);
+    border-radius : 12px;
+    padding       : 1.75rem;
+    transition    : all 0.25s;
+    position      : relative;
+    overflow      : hidden;
+}
+
+/* Ligne lumineuse en haut de la carte, visible uniquement au survol */
+.carte::before {
+    content    : '';
+    position   : absolute;
+    top        : 0;
+    left       : 0;
+    right      : 0;
+    height     : 1px;
+    background : linear-gradient(90deg, transparent, rgba(91, 107, 245, 0.4), transparent);
+    opacity    : 0;
+    transition : opacity 0.3s;
+}
+
+.carte:hover {
+    background   : var(--couleur-carte-hover);
+    border-color : rgba(91, 107, 245, 0.2);
+    transform    : translateY(-3px);
+}
+
+.carte:hover::before {
+    opacity: 1;
+}
+
+/* Carré icône emoji */
+.carte-icone {
+    width           : 42px;
+    height          : 42px;
+    background      : var(--couleur-tag-fond);
+    border          : 1px solid rgba(91, 107, 245, 0.2);
+    border-radius   : 10px;
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    font-size       : 1.2rem;
+    margin-bottom   : 1.25rem;
+}
+
+/* Titre de la carte */
+.carte h3 {
+    font-family    : 'Syne', sans-serif;
+    font-weight    : 600;
+    font-size      : 1.05rem;
+    margin-bottom  : 0.6rem;
+    letter-spacing : -0.01em;
+}
+
+/* Description de la carte */
+.carte p {
+    font-size     : 0.88rem;
+    color         : #7E8099;
+    line-height   : 1.7;
+    margin-bottom : 1.25rem;
+}
+
+/* Rangée de tags technos en bas de carte */
+.carte-tags {
+    display   : flex;
+    flex-wrap : wrap;
+    gap       : 0.4rem;
+}
+
+/* Chaque tag techno (ex : "Kotlin", "SQL") */
+.carte-tag {
+    font-family   : 'DM Mono', monospace;
+    font-size     : 0.68rem;
+    color         : var(--couleur-texte-discret);
+    background    : var(--couleur-fond-tertiaire);
+    border        : 1px solid var(--couleur-bordure);
+    padding       : 0.2rem 0.6rem;
+    border-radius : 4px;
+}
+
+/* Badge de statut au-dessus du titre */
+.carte-statut {
+    display        : inline-flex;
+    align-items    : center;
+    gap            : 0.4rem;
+    font-family    : 'DM Mono', monospace;
+    font-size      : 0.65rem;
+    letter-spacing : 0.08em;
+    text-transform : uppercase;
+    margin-bottom  : 1rem;
+}
+
+.carte-statut.termine  { color: #4ADE80; } /* vert  */
+.carte-statut.en-cours { color: #FBB040; } /* orange */
+
+/* Petit cercle coloré devant le texte du statut.
+   currentColor reprend automatiquement la couleur du texte parent. */
+.carte-statut.termine::before,
+.carte-statut.en-cours::before {
+    content       : '';
+    width         : 6px;
+    height        : 6px;
+    border-radius : 50%;
+    background    : currentColor;
+}
+
+
+/* ------------------------------------------------------------
+   8. ÉTAT VIDE
+   ------------------------------------------------------------
+   Affiché dans l'onglet "Professionnel" quand il n'y a
+   pas encore de projets. S'étale sur toute la largeur
+   de la grille grâce à grid-column: 1 / -1.
+   ------------------------------------------------------------ */
+.etat-vide {
+    grid-column   : 1 / -1;
+    text-align    : center;
+    padding       : 4rem 2rem;
+    color         : var(--couleur-texte-discret);
+    font-size     : 0.9rem;
+    border        : 1px dashed var(--couleur-bordure);
+    border-radius : 12px;
+}
+
+
+/* ------------------------------------------------------------
+   9. PIED DE PAGE
+   ------------------------------------------------------------ */
+footer {
+    background      : var(--couleur-fond-principal);
+    border-top      : 1px solid var(--couleur-bordure);
+    padding         : 1.5rem clamp(1.5rem, 8vw, 8rem);
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    font-family     : 'DM Mono', monospace;
+    font-size       : 0.7rem;
+    color           : var(--couleur-texte-discret);
+}
+
+
+/* ------------------------------------------------------------
+   10. BARRE DE DÉFILEMENT PERSONNALISÉE
+   ------------------------------------------------------------ */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--couleur-fond-principal); }
+::-webkit-scrollbar-thumb { background: var(--couleur-fond-tertiaire); border-radius: 10px; }

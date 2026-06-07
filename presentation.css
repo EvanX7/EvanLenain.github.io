@@ -1,0 +1,318 @@
+/* ============================================================
+   PRESENTATION.CSS — Styles de la page Présentation
+   ============================================================
+   Organisation :
+     1. Variables CSS
+     2. Reset & base
+     3. Navigation
+     4. Section hero (disposition deux colonnes)
+     5. Photo de profil
+     6. Boutons
+     7. Section compétences
+     8. Pied de page
+     9. Barre de défilement
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. VARIABLES CSS
+   ------------------------------------------------------------ */
+:root {
+    --couleur-fond-principal  : #07080C;
+    --couleur-fond-secondaire : #0F1018;
+    --couleur-fond-tertiaire  : #161720;
+
+    --couleur-texte           : #E8E9F0;
+    --couleur-texte-discret   : #6B6E80;
+
+    --couleur-accent          : #5B6BF5;
+
+    --couleur-tag-fond        : rgba(91, 107, 245, 0.12);
+    --couleur-tag-texte       : #8B9BFF;
+
+    --couleur-bordure         : rgba(255, 255, 255, 0.08);
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------ */
+* {
+    margin     : 0;
+    padding    : 0;
+    box-sizing : border-box;
+}
+
+html, body {
+    height    : 100%;
+    overflow  : hidden; /* aucun scroll sur cette page */
+}
+
+body {
+    background  : var(--couleur-fond-principal);
+    color       : var(--couleur-texte);
+    font-family : 'DM Sans', sans-serif;
+    font-weight : 300;
+    line-height : 1.7;
+}
+
+
+/* ------------------------------------------------------------
+   3. NAVIGATION
+   ------------------------------------------------------------ */
+nav {
+    position        : fixed;
+    top             : 0;
+    left            : 0;
+    right           : 0;
+    z-index         : 100;
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    padding         : 0 clamp(1.5rem, 5vw, 4rem);
+    height          : 64px;
+    background      : rgba(7, 8, 12, 0.85);
+    backdrop-filter : blur(12px);
+    border-bottom   : 1px solid var(--couleur-bordure);
+}
+
+.nav-logo {
+    font-family     : 'Syne', sans-serif;
+    font-weight     : 800;
+    font-size       : 1.1rem;
+    letter-spacing  : 0.02em;
+    color           : var(--couleur-texte);
+    text-decoration : none;
+}
+
+.nav-logo span {
+    color: var(--couleur-accent);
+}
+
+.nav-liens {
+    display    : flex;
+    gap        : 0.25rem;
+    list-style : none;
+}
+
+.nav-liens a {
+    font-family     : 'DM Mono', monospace;
+    font-size       : 0.75rem;
+    letter-spacing  : 0.06em;
+    text-transform  : uppercase;
+    color           : var(--couleur-texte-discret);
+    text-decoration : none;
+    padding         : 0.4rem 0.9rem;
+    border-radius   : 6px;
+    transition      : all 0.2s;
+}
+
+.nav-liens a:hover,
+.nav-liens a.actif {
+    color      : var(--couleur-texte);
+    background : var(--couleur-fond-tertiaire);
+}
+
+
+/* ------------------------------------------------------------
+   4. SECTION HERO
+   ------------------------------------------------------------
+   La section occupe exactement l'espace entre la nav (64px)
+   et le footer. Le contenu est centré verticalement.
+   overflow: hidden empêche tout débordement.
+   ------------------------------------------------------------ */
+#presentation {
+    position   : relative;
+    overflow   : hidden;
+    /* hauteur = écran entier moins nav (64px) moins footer (52px) */
+    height     : calc(100vh - 64px - 52px);
+    margin-top : 64px;
+    display    : flex;
+    align-items: center;
+    padding    : 0 clamp(1.5rem, 8vw, 8rem);
+}
+
+/* Halo décoratif en arrière-plan */
+.hero-lueur {
+    position       : absolute;
+    top            : -200px;
+    right          : -100px;
+    width          : 700px;
+    height         : 700px;
+    background     : radial-gradient(circle, rgba(91, 107, 245, 0.12) 0%, transparent 65%);
+    pointer-events : none;
+}
+
+/* Disposition deux colonnes : texte | photo */
+.hero-contenu {
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    gap             : 4rem;
+    width           : 100%;
+    position        : relative; /* passe au-dessus du halo */
+    z-index         : 1;
+}
+
+/* Colonne gauche : prend tout l'espace disponible */
+.hero-texte {
+    flex : 1;
+}
+
+/* Titre h1 */
+h1 {
+    font-family    : 'Syne', sans-serif;
+    font-weight    : 800;
+    font-size      : clamp(2rem, 4.5vw, 4rem);
+    line-height    : 1.05;
+    letter-spacing : -0.02em;
+    margin-bottom  : 1.2rem;
+}
+
+h1 .nom  { color: var(--couleur-texte); }
+
+h1 .role {
+    display     : block;
+    color       : var(--couleur-texte-discret);
+    font-weight : 600;
+}
+
+/* Biographie */
+.hero-bio {
+    font-size     : 0.98rem;
+    color         : #9799AA;
+    max-width     : 500px;
+    line-height   : 1.8;
+    margin-bottom : 2rem;
+}
+
+/* Rangée de boutons */
+.hero-actions {
+    display   : flex;
+    gap       : 1rem;
+    flex-wrap : wrap;
+}
+
+
+/* ------------------------------------------------------------
+   5. PHOTO DE PROFIL
+   ------------------------------------------------------------
+   Cercle avec bordure colorée et lueur douce.
+   La taille est fixe mais réduite pour tenir sans scroll.
+   ------------------------------------------------------------ */
+.hero-photo {
+    flex-shrink : 0; /* ne rétrécit pas sous la pression du texte */
+}
+
+.hero-photo img {
+    width         : 240px;
+    height        : 300px;
+    object-fit    : cover;        /* recadre sans déformer */
+    object-position: top center;  /* centre sur le visage */
+    border-radius : 16px;         /* rectangle aux coins arrondis */
+    border        : 3px solid var(--couleur-accent);
+    /* lueur colorée autour de la photo */
+    box-shadow    : 0 0 0 6px rgba(91, 107, 245, 0.12),
+                    0 20px 60px rgba(0, 0, 0, 0.5);
+    display       : block;
+}
+
+
+/* ------------------------------------------------------------
+   6. BOUTONS
+   ------------------------------------------------------------ */
+.btn {
+    font-family     : 'DM Sans', sans-serif;
+    font-size       : 0.9rem;
+    font-weight     : 500;
+    padding         : 0.7rem 1.6rem;
+    border-radius   : 8px;
+    cursor          : pointer;
+    text-decoration : none;
+    transition      : all 0.2s;
+    display         : inline-flex;
+    align-items     : center;
+    gap             : 0.5rem;
+}
+
+.btn-plein {
+    background : var(--couleur-accent);
+    color      : #fff;
+    border     : 1px solid var(--couleur-accent);
+}
+
+.btn-plein:hover {
+    background : #4A5CE0;
+    transform  : translateY(-1px);
+}
+
+.btn-contour {
+    background : transparent;
+    color      : var(--couleur-texte);
+    border     : 1px solid var(--couleur-bordure);
+}
+
+.btn-contour:hover {
+    border-color : rgba(255, 255, 255, 0.2);
+    transform    : translateY(-1px);
+}
+
+
+/* ------------------------------------------------------------
+   7. SECTION COMPÉTENCES
+   ------------------------------------------------------------ */
+.section-competences {
+    margin-top  : 2rem;
+    padding-top : 1.5rem;
+    border-top  : 1px solid var(--couleur-bordure);
+}
+
+.competences-label {
+    font-family    : 'DM Mono', monospace;
+    font-size      : 0.7rem;
+    letter-spacing : 0.1em;
+    text-transform : uppercase;
+    color          : var(--couleur-texte-discret);
+    margin-bottom  : 0.9rem;
+}
+
+.competences-grille {
+    display   : flex;
+    flex-wrap : wrap;
+    gap       : 0.5rem;
+}
+
+.tag-competence {
+    font-family   : 'DM Mono', monospace;
+    font-size     : 0.75rem;
+    color         : var(--couleur-tag-texte);
+    background    : var(--couleur-tag-fond);
+    border        : 1px solid rgba(91, 107, 245, 0.15);
+    padding       : 0.3rem 0.8rem;
+    border-radius : 6px;
+}
+
+
+/* ------------------------------------------------------------
+   8. PIED DE PAGE
+   ------------------------------------------------------------ */
+footer {
+    background      : var(--couleur-fond-principal);
+    border-top      : 1px solid var(--couleur-bordure);
+    padding         : 0 clamp(1.5rem, 8vw, 8rem);
+    height          : 52px;
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    font-family     : 'DM Mono', monospace;
+    font-size       : 0.7rem;
+    color           : var(--couleur-texte-discret);
+}
+
+
+/* ------------------------------------------------------------
+   9. BARRE DE DÉFILEMENT
+   ------------------------------------------------------------ */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--couleur-fond-principal); }
+::-webkit-scrollbar-thumb { background: var(--couleur-fond-tertiaire); border-radius: 10px; }

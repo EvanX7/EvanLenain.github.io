@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets — Portfolio Evan Lenain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="projets.css">
+</head>
+<body>
+
+<!-- ============================================================
+     BARRE DE NAVIGATION
+     ============================================================ -->
+<nav>
+  <a href="presentation.html" class="nav-logo">PORTFOLIO</a>
+  <ul class="nav-liens">
+    <li><a href="presentation.html">Présentation</a></li>
+    <li><a href="projets.html" class="actif">Projets</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- ============================================================
+     SECTION PROJETS
+     ============================================================ -->
+<section id="projets" class="section">
+
+  <!-- En-tête de la section : numéro + titre + ligne décorative -->
+  <div class="section-entete">
+    <h2>Projets</h2>
+    <div class="section-ligne"></div>
+  </div>
+
+  <!-- -------------------------------------------------------
+       ONGLETS DE FILTRAGE
+       Chaque bouton appelle switchTab() en JavaScript (plus bas)
+       pour afficher/masquer le groupe de cartes correspondant.
+       ------------------------------------------------------- -->
+  <div class="projets-onglets">
+    <button class="onglet actif" onclick="switchTab('academique', this)">Académique</button>
+    <button class="onglet"       onclick="switchTab('personnel', this)">Personnel</button>
+    <button class="onglet"       onclick="switchTab('professionnel', this)">Professionnel</button>
+  </div>
+
+
+  <!-- -------------------------------------------------------
+       ONGLET PERSONNEL
+       ------------------------------------------------------- -->
+  <div id="tab-personnel" class="cartes">
+
+    <div class="etat-vide">
+      Pas encore de projet personnel à afficher…
+      <span style="font-size:0.8rem; margin-top:.5rem; display:block; color:#4A4D60;">
+        Des idées en cours de réflexion, à venir prochainement.
+      </span>
+    </div>
+
+  </div><!-- fin #tab-personnel -->
+
+
+  <!-- -------------------------------------------------------
+       ONGLET ACADÉMIQUE
+       ------------------------------------------------------- -->
+  <div id="tab-academique" class="cartes visible">
+
+    <div class="carte">
+      <div class="carte-icone">📊</div>
+      <div class="carte-statut termine">Terminé</div>
+      <h3>Réseau social — SAE Python</h3>
+      <p>Modélisation d'un réseau social sous forme de graphe. Implémentation des algorithmes de plus court chemin (Dijkstra, Bellman-Ford) et calcul de métriques de centralité.</p>
+      <div class="carte-tags">
+        <span class="carte-tag">Python</span>
+        <span class="carte-tag">Graphes</span>
+        <span class="carte-tag">Algorithmes</span>
+      </div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-icone">🗄️</div>
+      <div class="carte-statut termine">Terminé</div>
+      <h3>Modélisation BDD — Bornes électriques</h3>
+      <p>Conception d'un schéma relationnel en 3NF à partir d'un MCD pour une infrastructure de recharge de véhicules électriques, avec scripts Oracle SQL.</p>
+      <div class="carte-tags">
+        <span class="carte-tag">SQL</span>
+        <span class="carte-tag">Oracle</span>
+        <span class="carte-tag">Merise</span>
+      </div>
+    </div>
+
+    <div class="carte">
+      <div class="carte-icone">🎮</div>
+      <div class="carte-statut termine">Terminé</div>
+      <h3>Jeu sérieux — Tycoon vestimentaire</h3>
+      <p>Développé en groupe dans le cadre de la SAE compétence 6. Un tycoon de gestion d'un magasin de vêtements : production mensuelle, achat d'usines, déblocage de modèles et événements aléatoires positifs ou négatifs. Objectif : ne pas finir endetté.</p>
+      <div class="carte-tags">
+        <span class="carte-tag">Jeu sérieux</span>
+        <span class="carte-tag">Gestion</span>
+        <span class="carte-tag">Travail de groupe</span>
+        <span class="carte-tag">SAE</span>
+      </div>
+    </div>
+
+  </div><!-- fin #tab-academique -->
+
+
+  <!-- -------------------------------------------------------
+       ONGLET PROFESSIONNEL
+       Masqué par défaut. Contient un état vide.
+       ------------------------------------------------------- -->
+  <div id="tab-professionnel" class="cartes">
+
+    <!-- .etat-vide s'étale sur toutes les colonnes de la grille -->
+    <div class="etat-vide">
+      Aucun projet professionnel pour l'instant.<br>
+      <span style="font-size:0.8rem; margin-top:.5rem; display:block; color:#4A4D60;">
+        Stage, alternance, ou expérience à venir…
+      </span>
+    </div>
+
+  </div><!-- fin #tab-professionnel -->
+
+</section>
+
+
+<!-- ============================================================
+     PIED DE PAGE
+     ============================================================ -->
+<footer>
+  <span>Portfolio</span>
+</footer>
+
+
+<!-- ============================================================
+     SCRIPT : GESTION DES ONGLETS
+     ============================================================
+     La fonction switchTab(tab, el) fait deux choses :
+       1. Elle retire "visible" de toutes les grilles de cartes,
+          puis l'ajoute uniquement sur celle demandée.
+       2. Elle retire "actif" de tous les boutons d'onglet,
+          puis l'ajoute sur celui qui vient d'être cliqué.
+     ============================================================ -->
+<script>
+function switchTab(tab, el) {
+  // Masque toutes les grilles de cartes
+  document.querySelectorAll('.cartes').forEach(c => c.classList.remove('visible'));
+  // Désactive tous les onglets
+  document.querySelectorAll('.onglet').forEach(t => t.classList.remove('actif'));
+  // Affiche la grille demandée
+  document.getElementById('tab-' + tab).classList.add('visible');
+  // Active l'onglet cliqué
+  el.classList.add('actif');
+}
+</script>
+
+</body>
+</html>
